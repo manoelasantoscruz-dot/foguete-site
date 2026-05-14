@@ -1,0 +1,160 @@
+/* Configurações Gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: white;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    padding: 50px 0;
+}
+
+h1 {
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #00d2ff;
+}
+
+/* Moldura e Estilo dos Cards (Glassmorphism) */
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+h2 {
+    color: #ffaa00;
+    margin-bottom: 15px;
+}
+
+/* Estilo das Imagens */
+.galeria {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.foto-item {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid #00d2ff;
+}
+
+.foto-item img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: transform 0.3s;
+}
+
+.foto-item img:hover {
+    transform: scale(1.05); /* Efeito de zoom ao passar o mouse */
+}
+
+/* Botão e Interatividade */
+button {
+    background: #00d2ff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.hidden {
+    display: none;
+    margin-top: 10px;
+    font-style: italic;
+    color: #00ff88;
+}
+
+footer {
+    text-align: center;
+    font-size: 0.8rem;
+    margin-top: 50px;
+    opacity: 0.7;
+}
+body {
+    background: #050505; /* Precisa ser escuro para ver as estrelas */
+    overflow-x: hidden;  /* Impede que o foguete "estique" a tela para o lado */
+    margin: 0;
+}
+
+/* Brilhos (Estrelas) */
+.stars {
+    position: fixed; /* Mudei para fixed para o brilho ficar parado enquanto você rola a página */
+    top: 10;
+    left: 10;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(white, transparent 2%), 
+                radial-gradient(white, transparent 1%);
+    background-size: 10px 10px, 50px 50px;
+    animation: twinkle 5s infinite alternate;
+    z-index: -1; /* Fica atrás de tudo */
+}
+
+/* Foguete */
+.rocket {
+    position: fixed;
+    font-size: 950px;
+    z-index: 0;
+    pointer-events: none; /* O foguete não atrapalha se você tentar clicar em algo atrás dele */
+    animation: launch 8s linear infinite;
+}
+
+/* Copie os @keyframes também para o final do arquivo */
+@keyframes twinkle {
+    from { opacity: 0.1; }
+    to { opacity: 0.8; }
+}
+
+@keyframes launch {
+    0% { bottom: -100px; left: -100px; opacity: 0.5; }
+    100% { bottom: 120%; left: 120%; opacity: 0; }
+}
+.shooting-star {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    width: 1000px;
+    height: 3px;
+    background: white;
+    box-shadow: 0 0 10px 5px white;
+    border-radius: 50%;
+    opacity: 0;
+    animation: meteor 4s linear infinite;
+    animation-delay: 6s; /* Espera um pouco para começar */
+}
+
+@keyframes meteor {
+    0% { transform: rotate(315deg) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    20% { transform: rotate(315deg) translateX(-1000px); opacity: 0; }
+    100% { transform: rotate(315deg) translateX(-1000px); opacity: 0; }
+}
